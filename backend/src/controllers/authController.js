@@ -86,6 +86,7 @@ export const register = async (req, res) => {
     if (error?.code === 11000) {
       return res.status(409).json(duplicateKeyResponse(error))
     }
+    console.error('register error:', error)
 
     return res.status(500).json({ message: 'Registration failed' })
   }
