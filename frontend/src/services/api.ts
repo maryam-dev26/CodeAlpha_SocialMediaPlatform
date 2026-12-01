@@ -1,10 +1,6 @@
 import { ApiError } from './ApiError.ts'
 
-const apiBaseUrl = import.meta.env.VITE_API_URL
-
-if (!apiBaseUrl) {
-  throw new Error('VITE_API_URL is not configured')
-}
+const apiBaseUrl = import.meta.env.VITE_API_URL ?? ''
 
 async function parseResponse(response: Response): Promise<unknown> {
   const text = await response.text()
