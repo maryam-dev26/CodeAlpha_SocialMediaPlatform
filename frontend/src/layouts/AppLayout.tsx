@@ -31,7 +31,7 @@ export default function AppLayout() {
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="border-b border-brand-border bg-white">
-        <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-4 py-6">
+        <div className="flex w-full items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
           <Link
             to="/"
             aria-label="Vynkverse home"
