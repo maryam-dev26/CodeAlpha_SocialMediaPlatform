@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+@theme {
+  --font-brand: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #0f4c4c;
+  --color-brand-hover: #0b3a3a;
+  --color-brand-border: #dce3e3;
+}

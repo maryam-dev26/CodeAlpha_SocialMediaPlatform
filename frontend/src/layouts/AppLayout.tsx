@@ -30,13 +30,17 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-3">
-          <Link to="/" className="text-lg font-bold tracking-tight text-teal-700">
-            Vynkverse
+      <header className="border-b border-brand-border bg-white">
+        <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-4 py-6">
+          <Link
+            to="/"
+            aria-label="Vynkverse home"
+            className="shrink-0 whitespace-nowrap font-brand text-[23px] leading-[1.2] font-extrabold tracking-[-0.7px] text-brand no-underline transition-colors hover:text-brand-hover md:text-[26px]"
+          >
+            vynkverse
           </Link>
 
-          <nav aria-label="Main navigation" className="flex items-center gap-2">
+          <nav aria-label="Main navigation" className="flex shrink-0 items-center gap-2">
             {isLoading ? null : user ? (
               <>
                 <Link

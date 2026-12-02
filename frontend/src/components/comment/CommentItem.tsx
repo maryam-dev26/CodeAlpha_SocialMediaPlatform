@@ -21,7 +21,10 @@ export default function CommentItem({
 
   return (
     <div className="flex items-start gap-3 py-3">
-      <div aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-sm font-semibold text-teal-800 select-none">
+      <div aria-hidden="true" className="flex h-8 w-8 shrink-0 
+                       items-center justify-center rounded-full 
+                       bg-teal-100 text-sm font-semibold text-teal-800 select-none"
+      >
         {comment.author.name.charAt(0).toUpperCase()}
       </div>
 
@@ -45,7 +48,9 @@ export default function CommentItem({
           onClick={() => onDelete(comment)}
           disabled={isDeleting}
           aria-label={`Delete comment by ${comment.author.name}`}
-          className="shrink-0 rounded-md px-2 py-1 text-xs text-red-600 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="shrink-0 rounded-md px-2 py-1 text-xs text-red-600 
+                    hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-600 
+                    disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isDeleting ? 'Deleting…' : 'Delete'}
         </button>
