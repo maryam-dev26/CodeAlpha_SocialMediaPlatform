@@ -48,7 +48,7 @@ export default function PostEditForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-3 space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
       {formError ? (
         <p
           role="alert"
@@ -79,8 +79,8 @@ export default function PostEditForm({
           value={content}
           onChange={(event) => setContent(event.target.value)}
           aria-invalid={fieldErrors.content ? true : undefined}
-          className={`mt-1 block w-full rounded-md border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-2 focus:outline-teal-700 ${
-            fieldErrors.content ? 'border-red-500' : 'border-slate-300'
+          className={`mt-1 block w-full resize-y rounded-lg border bg-white px-3 py-2 text-sm leading-6 text-ink shadow-sm focus:outline-2 focus:outline-brand ${
+            fieldErrors.content ? 'border-red-500' : 'border-brand-border'
           }`}
         />
         {fieldErrors.content ? (
@@ -93,14 +93,14 @@ export default function PostEditForm({
           type="button"
           onClick={onCancel}
           disabled={isSubmitting}
-          className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg border border-brand-border bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-md bg-teal-700 px-4 py-1.5 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg bg-brand px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? 'Saving…' : 'Save changes'}
         </button>

@@ -73,9 +73,11 @@ export default function CommentSection({
   return (
     <section
       aria-label="Comments"
-      className="mt-4 space-y-4 border-t border-slate-100 pt-4"
+      className="mt-4 space-y-4 border-t border-brand-border/70 pt-4"
     >
-      <h3 className="text-sm font-semibold text-slate-700">Comments</h3>
+      <h3 className="text-xs font-semibold tracking-[0.08em] text-slate-500 uppercase">
+        Comments
+      </h3>
 
       {actionError ? (
         <p
