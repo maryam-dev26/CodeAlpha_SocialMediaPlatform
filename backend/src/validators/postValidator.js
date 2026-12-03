@@ -30,6 +30,7 @@ export const updatePostSchema = z
   .object({
     title: titleSchema,
     content: contentSchema,
+    isSolved: z.boolean({ error: 'Solved status must be a boolean' }).optional(),
   })
   .strict()
 

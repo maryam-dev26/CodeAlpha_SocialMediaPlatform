@@ -317,3 +317,80 @@ test('returns 404 for a malformed or unknown post id', async () => {
     assert.equal(response.status, 404, id)
   }
 })
+test('help posts default to unsolved and expose the status', async () => {
+  const user = await createUser('maya')
+  const created = await createPost(user, { type: 'help' })
+
+  assert.equal(created.status, 201)
+  assert.equal(created.body.post.isSolved, false)
+})
+
+test('lets the author mark a help post solved and unsolved', async () => {
+  const owner = await createUser('maya')
+  const created = await createPost(owner, { type: 'help' })
+  const path = `/api/posts/${created.body.post.id}`
+
+  const solve = await request(path, {
+    method: 'PATCH',
+    cookie: owner.cookie,
+    body: {
+      title: created.body.post.title,
+      content: created.body.post.content,
+      isSolved: true,
+    },
+  })
+
+  assert.equal(solve.status, 200)
+  assert.equal(solve.body.post.isSolved, true)
+  assert.equal((await Post.findById(created.body.post.id)).isSolved, true)
+
+  const unsolve = await request(path, {
+    method: 'PATCH',
+    cookie: owner.cookie,
+    body: {
+      title: created.body.post.title,
+      content: created.body.post.content,
+      isSolved: false,
+    },
+  })
+
+  assert.equal(unsolve.status, 200)
+  assert.equal(unsolve.body.post.isSolved, false)
+  assert.equal((await Post.findById(created.body.post.id)).isSolved, false)
+})
+
+test('does not let another user change solved status', async () => {
+  const owner = await createUser('maya')
+  const other = await createUser('omar')
+  const created = await createPost(owner, { type: 'help' })
+
+  const response = await request(`/api/posts/${created.body.post.id}`, {
+    method: 'PATCH',
+    cookie: other.cookie,
+    body: { title: 'Hijacked', content: 'Hijacked', isSolved: true },
+  })
+
+  assert.equal(response.status, 403)
+  assert.equal((await Post.findById(created.body.post.id)).isSolved, false)
+})
+
+test('rejects solved status updates on non-help posts', async () => {
+  const owner = await createUser('maya')
+
+  for (const type of ['journey', 'showcase', 'resource']) {
+    const created = await createPost(owner, { type })
+
+    const response = await request(`/api/posts/${created.body.post.id}`, {
+      method: 'PATCH',
+      cookie: owner.cookie,
+      body: {
+        title: created.body.post.title,
+        content: created.body.post.content,
+        isSolved: true,
+      },
+    })
+
+    assert.equal(response.status, 400, type)
+    assert.equal((await Post.findById(created.body.post.id)).isSolved, false)
+  }
+})

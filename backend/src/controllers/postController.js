@@ -43,6 +43,7 @@ const toPostResponse = (post, { likeCount = 0, likedByMe = false } = {}) => {
     type: source.type,
     title: source.title,
     content: source.content,
+    isSolved: source.isSolved ?? false,
     author: {
       id: source.author._id.toString(),
       name: source.author.name,
@@ -149,8 +150,19 @@ export const updatePost = async (req, res) => {
       return res.status(403).json({ message: 'You can only edit your own posts' })
     }
 
+    if (result.data.isSolved !== undefined && post.type !== 'help') {
+      return res
+        .status(400)
+        .json({ message: 'Only help posts can be marked as solved' })
+    }
+
     post.title = result.data.title
     post.content = result.data.content
+
+    if (result.data.isSolved !== undefined) {
+      post.isSolved = result.data.isSolved
+    }
+
     await post.save()
     await post.populate('author', AUTHOR_FIELDS)
 

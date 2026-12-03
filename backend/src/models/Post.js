@@ -30,6 +30,10 @@ const postSchema = new mongoose.Schema(
       trim: true,
       maxlength: [5000, 'Content cannot exceed 5000 characters'],
     },
+    isSolved: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,
