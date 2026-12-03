@@ -20,14 +20,6 @@ app.use(
 app.use(express.json())
 app.use(cookieParser())
 
-//temporary: remove after testing
-app.get('/api/ip', (req, res) => {
-  res.json({
-    ip: req.ip,
-    forwardedFor: req.headers['x-forwarded-for'],
-    forwarded: req.headers['forwarded'],
-  })
-})
 app.use('/api/auth', authRoutes)
 app.use('/api/posts', postRoutes)
 
