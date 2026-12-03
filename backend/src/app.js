@@ -9,7 +9,7 @@ import postRoutes from './routes/postRoutes.js'
 
 const app = express()
 
-app.set('trust proxy', 1)
+app.set('trust proxy', 4)
 app.use(helmet())
 app.use(
   cors({
