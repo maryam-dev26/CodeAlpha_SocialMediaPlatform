@@ -8,6 +8,7 @@ import {
   getPosts,
   likePost,
   unlikePost,
+  updatePost,
 } from '../services/postService.ts'
 import type { Pagination, Post, PostType } from '../types/post.ts'
 import { parseApiError } from '../utils/formErrors.ts'
@@ -30,6 +31,9 @@ export default function FeedPage() {
 
   const [posts, setPosts] = useState<Post[]>([])
   const [likingPostIds, setLikingPostIds] = useState<Set<string>>(
+    () => new Set(),
+  )
+  const [solvingPostIds, setSolvingPostIds] = useState<Set<string>>(
     () => new Set(),
   )
   const [pagination, setPagination] = useState<Pagination | null>(null)
@@ -139,6 +143,35 @@ export default function FeedPage() {
     }
   }
 
+  const handleToggleSolved = async (post: Post) => {
+    if (solvingPostIds.has(post.id)) {
+      return
+    }
+
+    setSolvingPostIds((ids) => new Set(ids).add(post.id))
+
+    try {
+      const result = await updatePost(post.id, {
+        title: post.title,
+        content: post.content,
+        isSolved: !post.isSolved,
+      })
+      setPosts((currentPosts) =>
+        currentPosts.map((currentPost) =>
+          currentPost.id === post.id ? result.post : currentPost,
+        ),
+      )
+    } catch (caught) {
+      setError(parseApiError(caught).message)
+    } finally {
+      setSolvingPostIds((ids) => {
+        const nextIds = new Set(ids)
+        nextIds.delete(post.id)
+        return nextIds
+      })
+    }
+  }
+
   const totalPages = pagination?.totalPages ?? 1
 
   return (
@@ -198,9 +231,11 @@ export default function FeedPage() {
               // Compare ids: only the author sees the Delete button
               canDelete={user?.id === post.author.id}
               isLiking={likingPostIds.has(post.id)}
+              isUpdatingSolved={solvingPostIds.has(post.id)}
               onUpdated={handleUpdated}
               onDelete={handleDelete}
               onToggleLike={handleToggleLike}
+              onToggleSolved={handleToggleSolved}
             />
           ))}
         </div>

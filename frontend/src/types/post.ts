@@ -12,6 +12,7 @@ export interface Post {
   type: PostType
   title: string
   content: string
+  isSolved: boolean
   author: PostAuthor
   createdAt: string
   updatedAt: string
@@ -50,4 +51,5 @@ export interface CreatePostInput {
 export interface UpdatePostInput {
   title: string
   content: string
+  isSolved?: boolean
 }

@@ -10,9 +10,11 @@ interface PostCardProps {
   canEdit: boolean
   canDelete: boolean
   isLiking: boolean
+  isUpdatingSolved: boolean
   onUpdated: () => void
   onDelete: (post: Post) => void
   onToggleLike: (post: Post) => void
+  onToggleSolved: (post: Post) => void
 }
 
 const LONG_CONTENT_THRESHOLD = 420
@@ -126,9 +128,11 @@ export default function PostCard({
   canEdit,
   canDelete,
   isLiking,
+  isUpdatingSolved,
   onUpdated,
   onDelete,
   onToggleLike,
+  onToggleSolved,
 }: PostCardProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [showComments, setShowComments] = useState(false)
@@ -271,12 +275,23 @@ export default function PostCard({
             </time>
           </div>
 
-          <div className="mt-1.5">
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <span
               className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-wide ${postTypeStyles[post.type]}`}
             >
               {postTypeLabels[post.type]}
             </span>
+            {post.type === 'help' ? (
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-wide ${
+                  post.isSolved
+                    ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100'
+                    : 'bg-slate-100 text-slate-600 ring-1 ring-slate-200'
+                }`}
+              >
+                {post.isSolved ? 'Solved' : 'Unsolved'}
+              </span>
+            ) : null}
           </div>
         </div>
 
@@ -399,6 +414,21 @@ export default function PostCard({
           <CommentIcon />
           <span>{showComments ? 'Hide comments' : 'Comments'}</span>
         </button>
+
+        {post.type === 'help' && canEdit ? (
+          <button
+            type="button"
+            onClick={() => onToggleSolved(post)}
+            disabled={isUpdatingSolved}
+            className={`${actionButtonClasses} ${
+              post.isSolved
+                ? 'text-emerald-700 hover:bg-emerald-50'
+                : 'text-slate-600 hover:bg-canvas hover:text-ink'
+            }`}
+          >
+            <span>{post.isSolved ? 'Mark as unsolved' : 'Mark as solved'}</span>
+          </button>
+        ) : null}
 
         <button
           type="button"
