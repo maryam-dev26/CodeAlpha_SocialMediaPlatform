@@ -12,23 +12,23 @@ export default function ProfilePage() {
   })
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 py-8">
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">{user.name}</h1>
+    <div className="w-full space-y-4 pb-10">
+      <section className="rounded-2xl border border-brand-border bg-white p-5 shadow-[0_1px_2px_rgba(36,51,51,0.04)]">
+        <h1 className="text-2xl font-bold text-ink">{user.name}</h1>
         <p className="mt-1 text-sm text-slate-600">@{user.username}</p>
-        <p className="mt-3 text-sm text-slate-700">{user.email}</p>
+        <p className="mt-3 text-sm text-ink/80">{user.email}</p>
         <p className="mt-2 text-sm text-slate-500">Joined {createdAt}</p>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">About</h2>
-        <p className="mt-2 whitespace-pre-wrap text-slate-700">
+      <section className="rounded-2xl border border-brand-border bg-white p-5 shadow-[0_1px_2px_rgba(36,51,51,0.04)]">
+        <h2 className="text-lg font-semibold text-ink">About</h2>
+        <p className="mt-2 whitespace-pre-wrap text-ink/80">
           {user.bio.trim() || 'No bio added yet.'}
         </p>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Skills</h2>
+      <section className="rounded-2xl border border-brand-border bg-white p-5 shadow-[0_1px_2px_rgba(36,51,51,0.04)]">
+        <h2 className="text-lg font-semibold text-ink">Skills</h2>
         {user.skills.length > 0 ? (
           <ul className="mt-3 flex flex-wrap gap-2">
             {user.skills.map((skill) => (
@@ -45,8 +45,8 @@ export default function ProfilePage() {
         )}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Interests</h2>
+      <section className="rounded-2xl border border-brand-border bg-white p-5 shadow-[0_1px_2px_rgba(36,51,51,0.04)]">
+        <h2 className="text-lg font-semibold text-ink">Interests</h2>
         {user.interests.length > 0 ? (
           <ul className="mt-3 flex flex-wrap gap-2">
             {user.interests.map((interest) => (

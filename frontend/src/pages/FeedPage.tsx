@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import PostCard from '../components/post/PostCard.tsx'
 import PostComposer from '../components/post/PostComposer.tsx'
 import { useAuth } from '../hooks/useAuth.ts'
@@ -20,12 +20,35 @@ type TypeFilter = PostType | 'all'
 
 const FILTERS: TypeFilter[] = ['all', ...postTypes]
 
+function normalizeFilter(value: string | null): TypeFilter {
+  if (value && postTypes.includes(value as PostType)) {
+    return value as PostType
+  }
+
+  return 'all'
+}
+
+interface FeedViewProps {
+  filter: TypeFilter
+  onChangeFilter: (next: TypeFilter) => void
+}
+
 export default function FeedPage() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const filter = normalizeFilter(searchParams.get('type'))
+
+  const changeFilter = (next: TypeFilter) => {
+    setSearchParams(next === 'all' ? {} : { type: next }, { replace: true })
+  }
+
+  return <FeedView key={filter} filter={filter} onChangeFilter={changeFilter} />
+}
+
+function FeedView({ filter, onChangeFilter }: FeedViewProps) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
-  const [filter, setFilter] = useState<TypeFilter>('all')
   const [page, setPage] = useState(1)
   const [reloadKey, setReloadKey] = useState(0)
 
@@ -73,10 +96,17 @@ export default function FeedPage() {
     }
   }, [filter, page, reloadKey])
 
-  const changeFilter = (next: TypeFilter) => {
-    setFilter(next)
-    setPage(1)
-  }
+  useEffect(() => {
+    if (isLoading || !location.hash) {
+      return
+    }
+
+    const target = document.getElementById(location.hash.slice(1))
+
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [isLoading, location.hash])
 
   const handleCreated = () => {
     setPage(1)
@@ -175,7 +205,7 @@ export default function FeedPage() {
   const totalPages = pagination?.totalPages ?? 1
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6 px-4 py-8">
+    <div className="w-full space-y-6 pb-10">
       {user ? (
         <PostComposer onCreated={handleCreated} />
       ) : (
@@ -196,7 +226,7 @@ export default function FeedPage() {
           <button
             key={value}
             type="button"
-            onClick={() => changeFilter(value)}
+            onClick={() => onChangeFilter(value)}
             aria-pressed={filter === value}
             className={`rounded-full border px-3 py-1 text-sm ${
               filter === value
