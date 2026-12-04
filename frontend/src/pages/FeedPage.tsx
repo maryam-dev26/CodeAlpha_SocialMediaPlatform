@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import PostCard from '../components/post/PostCard.tsx'
-import PostForm from '../components/post/PostForm.tsx'
+import PostComposer from '../components/post/PostComposer.tsx'
 import { useAuth } from '../hooks/useAuth.ts'
 import {
   deletePost,
@@ -177,7 +177,7 @@ export default function FeedPage() {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6 px-4 py-8">
       {user ? (
-        <PostForm onCreated={handleCreated} />
+        <PostComposer onCreated={handleCreated} />
       ) : (
         <p className="rounded-xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm">
           <Link to="/login" className="font-medium text-teal-700 hover:underline">

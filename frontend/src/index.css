@@ -8,3 +8,38 @@
   --color-canvas: #faf8f3;
   --color-ink: #243333;
 }
+
+@keyframes vynk-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vynk-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vynk-overlay-in {
+  animation: vynk-overlay-in 160ms ease-out;
+}
+
+.vynk-dialog-in {
+  animation: vynk-dialog-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vynk-overlay-in,
+  .vynk-dialog-in {
+    animation: none;
+  }
+}
