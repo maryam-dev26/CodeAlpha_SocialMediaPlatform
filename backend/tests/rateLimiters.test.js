@@ -11,7 +11,7 @@ const allowedOrigin = 'http://localhost:5173'
 
 const request = (
   path,
-  { method = 'GET', body, origin = allowedOrigin } = {},
+  { method = 'GET', body, origin = allowedOrigin, cookie } = {},
 ) => {
   const headers = {}
 
@@ -21,6 +21,10 @@ const request = (
 
   if (origin) {
     headers.Origin = origin
+  }
+
+  if (cookie) {
+    headers.Cookie = cookie
   }
 
   return fetch(`${baseUrl}${path}`, {
@@ -35,6 +39,12 @@ const invalidLogin = () =>
 
 const invalidRegistration = () =>
   request('/api/auth/register', { method: 'POST', body: {} })
+
+const refreshWithInvalidToken = () =>
+  request('/api/auth/refresh', {
+    method: 'POST',
+    cookie: 'refreshToken=invalid',
+  })
 
 const refreshWithoutToken = () =>
   request('/api/auth/refresh', { method: 'POST' })
@@ -107,7 +117,7 @@ test('returns a JSON 429 with standard headers after the registration limit is e
 
 test('allows refresh requests below the configured limit', async () => {
   for (let index = 0; index < 30; index += 1) {
-    const response = await refreshWithoutToken()
+    const response = await refreshWithInvalidToken()
 
     assert.equal(response.status, 401)
   }
@@ -115,12 +125,23 @@ test('allows refresh requests below the configured limit', async () => {
 
 test('returns a JSON 429 with standard headers after the refresh limit is exceeded', async () => {
   for (let index = 0; index < 30; index += 1) {
-    const response = await refreshWithoutToken()
+    const response = await refreshWithInvalidToken()
 
     assert.equal(response.status, 401)
   }
 
-  await assertRateLimited(await refreshWithoutToken(), 30)
+  await assertRateLimited(await refreshWithInvalidToken(), 30)
+})
+
+test('does not rate limit refresh requests that have no refresh token cookie', async () => {
+  for (let index = 0; index < 35; index += 1) {
+    const response = await refreshWithoutToken()
+
+    assert.equal(response.status, 401)
+    assert.deepEqual(await response.json(), {
+      message: 'Refresh token is required',
+    })
+  }
 })
 
 test('does not apply rate limiters to /me or /logout', async () => {
@@ -133,7 +154,7 @@ test('does not apply rate limiters to /me or /logout', async () => {
   }
 
   for (let index = 0; index < 30; index += 1) {
-    await refreshWithoutToken()
+    await refreshWithInvalidToken()
   }
 
   const meResponse = await request('/api/auth/me')

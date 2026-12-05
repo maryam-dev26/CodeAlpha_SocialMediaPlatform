@@ -11,7 +11,7 @@ const rateLimitResponse = {
   message: 'Too many requests. Please try again later.',
 }
 
-const createRateLimiter = (store, windowMs, limit) =>
+const createRateLimiter = (store, windowMs, limit, options = {}) =>
   rateLimit({
     store,
     windowMs,
@@ -19,6 +19,7 @@ const createRateLimiter = (store, windowMs, limit) =>
     standardHeaders: true,
     legacyHeaders: false,
     message: rateLimitResponse,
+    ...options,
   })
 
 export const loginRateLimiter = createRateLimiter(
@@ -37,6 +38,9 @@ export const refreshRateLimiter = createRateLimiter(
   refreshStore,
   15 * MINUTE,
   30,
+  {
+    skip: (req) => !req.cookies?.refreshToken,
+  },
 )
 
 export const resetRateLimiters = () => {
